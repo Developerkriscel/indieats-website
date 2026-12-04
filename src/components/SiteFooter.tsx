@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { useState, type FormEvent } from "react";
-import logoAsset from "@/assets/indieats-logo.jpeg.asset.json";
+import logoAsset from "@/assets/indieats-logo.jpeg";
 
 const PRODUCT_LINKS = [
   { label: "Samosa Range", to: "/products" },
@@ -83,7 +83,7 @@ export function SiteFooter() {
           <div>
             <Link to="/" className="inline-block">
               <img
-                src={logoAsset.url}
+                src={logoAsset}
                 alt="IndiEats"
                 className="h-12 w-auto rounded-lg bg-card px-2.5 py-1 object-contain"
               />

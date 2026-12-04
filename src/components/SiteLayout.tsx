@@ -1,7 +1,7 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { Menu, Play, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import logoAsset from "@/assets/indieats-logo.jpeg.asset.json";
+import logoAsset from "@/assets/indieats-logo.jpeg";
 import { SiteFooter } from "@/components/SiteFooter";
 
 const NAV_ITEMS = [
@@ -30,7 +30,7 @@ export function SiteLayout({ children, onReplayIntro }: SiteLayoutProps) {
         <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 py-3.5 sm:px-6 lg:flex lg:justify-between">
           <Link to="/" className="flex min-w-0 items-center gap-2.5">
             <img
-              src={logoAsset.url}
+              src={logoAsset}
               alt="IndiEats"
               className="h-14 w-auto shrink-0 object-contain sm:h-16"
             />

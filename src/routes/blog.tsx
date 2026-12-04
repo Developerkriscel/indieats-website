@@ -6,15 +6,15 @@ import heroFeast from "@/assets/hero-feast.jpg";
 import plateSamosa from "@/assets/plate-samosa.jpg";
 import breadsVeggies from "@/assets/breads-veggies.jpg";
 import ingSpices from "@/assets/ing-spices.jpg";
-import springRollsAsset from "@/assets/spring-rolls.jpg.asset.json";
-import alooTikkiAsset from "@/assets/aloo-tikki.jpg.asset.json";
+import springRollsAsset from "@/assets/spring-rolls.jpg";
+import alooTikkiAsset from "@/assets/aloo-tikki.jpg";
 
 const POST_IMAGES: Record<string, string> = {
   "iqf-freshness": plateSamosa,
   "catering-scale": heroFeast,
-  "indo-chinese-fusion": springRollsAsset.url,
+  "indo-chinese-fusion": springRollsAsset,
   "chutney-pairing": ingSpices,
-  "air-fryer-crisp": alooTikkiAsset.url,
+  "air-fryer-crisp": alooTikkiAsset,
   "retail-shelf-planning": breadsVeggies,
 };
 

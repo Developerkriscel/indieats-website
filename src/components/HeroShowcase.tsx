@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import heroVideoAsset from "@/assets/indieats-hero-motion.mp4.asset.json";
+import heroVideoAsset from "@/assets/indieats-hero-motion.mp4";
 import samosaPlatter from "@/assets/samosa-platter.jpg";
 
 export function HeroShowcase() {
   return (
     <section className="relative flex min-h-[82vh] w-full items-center justify-center overflow-hidden bg-brand-navy">
       <video
-        src={heroVideoAsset.url}
+        src={heroVideoAsset}
         poster={samosaPlatter}
         autoPlay
         loop

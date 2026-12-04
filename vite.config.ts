@@ -9,12 +9,6 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
-// Lovable-hosted assets (src/assets/*.asset.json, e.g. the logo) are served from
-// /__l5e/assets-v1/*, which only exists on Lovable's hosts. The config's dev-only
-// asset proxy forwards those requests to this host, so they also load when the
-// dev server runs locally. Lovable's sandbox sets its own value, which wins.
-process.env.LOVABLE_PREVIEW_HOST ??= "id-preview--66caedb2-3386-4936-995f-2f64efcbb991.lovable.app";
-
 export default defineConfig({
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).

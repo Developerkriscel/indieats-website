@@ -1,6 +1,6 @@
 import { Play, X } from "lucide-react";
 import { useState } from "react";
-import heroVideoAsset from "@/assets/indieats-hero-motion.mp4.asset.json";
+import heroVideoAsset from "@/assets/indieats-hero-motion.mp4";
 import samosaPlatter from "@/assets/samosa-platter.jpg";
 import plateNaan from "@/assets/plate-naan.jpg";
 import breadsVeggies from "@/assets/breads-veggies.jpg";
@@ -25,7 +25,7 @@ const SOCIAL_VIDEOS: SocialVideoCard[] = [
     handle: "@indieats",
     caption: "Golden Punjabi samosas straight from the fryer with fresh mint chutney.",
     poster: samosaPlatter,
-    videoUrl: heroVideoAsset.url,
+    videoUrl: heroVideoAsset,
     tintClass: "from-ink-overlay/30 via-primary/40 to-primary/85",
   },
   {
@@ -35,7 +35,7 @@ const SOCIAL_VIDEOS: SocialVideoCard[] = [
     handle: "IndiEats Official",
     caption: "Soft, blistered tandoori garlic naan ready on your table in minutes.",
     poster: plateNaan,
-    videoUrl: heroVideoAsset.url,
+    videoUrl: heroVideoAsset,
     tintClass: "from-ink-overlay/25 via-saffron/35 to-saffron/85",
   },
   {
@@ -45,7 +45,7 @@ const SOCIAL_VIDEOS: SocialVideoCard[] = [
     handle: "@indieats",
     caption: "Flaky homestyle parathas and crispy aloo tikki made for family dinners.",
     poster: breadsVeggies,
-    videoUrl: heroVideoAsset.url,
+    videoUrl: heroVideoAsset,
     tintClass: "from-ink-overlay/30 via-brand-navy/45 to-brand-navy/90",
   },
 ];

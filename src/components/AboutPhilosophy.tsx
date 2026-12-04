@@ -1,6 +1,6 @@
 import { Reveal } from "@/components/Reveal";
-import samosa3d from "@/assets/samosa-3d.png.asset.json";
-import noodles3d from "@/assets/floating-noodles.png.asset.json";
+import samosa3d from "@/assets/samosa-3d.png";
+import noodles3d from "@/assets/floating-noodles.png";
 
 const SPARKLES = [
   ["6%", "14%", "h-5 w-5", "-0.4s", "4.2s"],
@@ -96,13 +96,13 @@ export function AboutPhilosophy() {
                 className="animate-samosa-glow absolute inset-4 rounded-full bg-gold/40 blur-2xl"
               />
               <img
-                src={samosa3d.url}
+                src={samosa3d}
                 alt="Golden-brown IndiEats samosa"
                 className="relative h-full w-full object-contain drop-shadow-[0_22px_34px_rgba(70,25,0,0.5)]"
               />
             </div>
             <div aria-hidden="true" className="animate-noodles-float pointer-events-none absolute bottom-3 left-4 h-24 w-24 sm:bottom-6 sm:left-6 sm:h-36 sm:w-36 lg:bottom-8 lg:left-8 lg:h-44 lg:w-44">
-              <img src={noodles3d.url} alt="" className="h-full w-full object-contain" />
+              <img src={noodles3d} alt="" className="h-full w-full object-contain" />
             </div>
             <SaffronThread className="animate-thread-drift absolute -right-2 top-16 hidden h-40 w-14 text-gold/60 lg:block" />
             <span

@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 import { Snowflake } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
-import logoAsset from "@/assets/indieats-logo.jpeg.asset.json";
+import logoAsset from "@/assets/indieats-logo.jpeg";
 import potato from "@/assets/ing-potato.jpg";
 import peas from "@/assets/ing-peas.jpg";
 import spices from "@/assets/ing-spices.jpg";
@@ -133,7 +133,7 @@ export function BringIndiaHome() {
                 <div className="absolute bottom-[82px] left-1 h-16 w-[104px] origin-bottom-right -rotate-[20deg] rounded-t-md border border-brand-navy/20 bg-secondary shadow-md sm:bottom-[94px] sm:w-[128px]" />
                 <div className="absolute bottom-[82px] right-1 h-16 w-[104px] origin-bottom-left rotate-[20deg] rounded-t-md border border-brand-navy/20 bg-secondary shadow-md sm:bottom-[94px] sm:w-[128px]" />
                 <div className="absolute inset-x-0 bottom-0 rounded-b-xl border border-brand-navy/20 bg-card px-4 pb-3 pt-3 text-center shadow-2xl sm:px-5 sm:pb-4">
-                  <img src={logoAsset.url} alt="" className="mx-auto h-9 w-auto object-contain sm:h-11" />
+                  <img src={logoAsset} alt="" className="mx-auto h-9 w-auto object-contain sm:h-11" />
                   <p className="mt-0.5 text-[8px] font-black uppercase tracking-[0.32em] text-brand-navy sm:text-[10px]">Frozen Foods</p>
                   <div className="mx-auto mt-2 h-1 w-full rounded-full bg-primary" />
                   <p className="mt-2 text-[7px] font-semibold text-brand-navy sm:text-[9px]">Samosa · Paratha · Naan · Vegetables</p>

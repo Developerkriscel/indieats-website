@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import logoAsset from "@/assets/indieats-logo.jpeg.asset.json";
+import logoAsset from "@/assets/indieats-logo.jpeg";
 
 interface SplashIntroProps {
   visible: boolean;
@@ -36,7 +36,7 @@ export function SplashIntro({ visible, onComplete }: SplashIntroProps) {
         <div className="relative mb-4 flex items-center justify-center">
           <span className="pointer-events-none absolute inset-0 rounded-full border-2 border-primary/40 animate-pulse-ring" />
           <img
-            src={logoAsset.url}
+            src={logoAsset}
             alt="IndiEats — Taste that takes you home"
             className="h-44 w-44 rounded-3xl object-contain animate-logo-bounce sm:h-56 sm:w-56"
           />

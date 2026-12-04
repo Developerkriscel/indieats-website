@@ -3,9 +3,9 @@ import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import plateSamosa from "@/assets/plate-samosa.jpg";
 import samosaPlatter from "@/assets/samosa-platter.jpg";
-import springRollsAsset from "@/assets/spring-rolls.jpg.asset.json";
-import alooTikkiAsset from "@/assets/aloo-tikki.jpg.asset.json";
-import sabudanaTikkiAsset from "@/assets/sabudana-tikki.jpg.asset.json";
+import springRollsAsset from "@/assets/spring-rolls.jpg";
+import alooTikkiAsset from "@/assets/aloo-tikki.jpg";
+import sabudanaTikkiAsset from "@/assets/sabudana-tikki.jpg";
 import {
   OUR_PRODUCT_CATEGORIES,
   OUR_PRODUCTS,
@@ -34,15 +34,15 @@ const PRODUCT_IMAGES: Record<number, string> = {
   5: samosaPlatter,
   6: plateSamosa,
   7: samosaPlatter,
-  8: alooTikkiAsset.url,
-  9: sabudanaTikkiAsset.url,
-  10: springRollsAsset.url,
+  8: alooTikkiAsset,
+  9: sabudanaTikkiAsset,
+  10: springRollsAsset,
 };
 
 const CATEGORY_IMAGES: Record<ProductCategory, string> = {
   "Samosa Range": plateSamosa,
-  "Tikki & Kebab Range": alooTikkiAsset.url,
-  "Spring Rolls": springRollsAsset.url,
+  "Tikki & Kebab Range": alooTikkiAsset,
+  "Spring Rolls": springRollsAsset,
   "Parantha Range": samosaPlatter,
   Naan: samosaPlatter,
   "Cut Vegetables": samosaPlatter,

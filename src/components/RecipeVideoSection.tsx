@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Clock3, ListVideo, MoreVertical, Play, Users, X } from "lucide-react";
-import heroVideoAsset from "@/assets/indieats-hero-motion.mp4.asset.json";
+import heroVideoAsset from "@/assets/indieats-hero-motion.mp4";
 import samosaPlatter from "@/assets/samosa-platter.jpg";
 import plateNaan from "@/assets/plate-naan.jpg";
 import heroFeast from "@/assets/hero-feast.jpg";
@@ -33,7 +33,7 @@ const RECIPE_VIDEOS: RecipeVideo[] = [
     servings: "4 plates",
     image: samosaPlatter,
     imageAlt: "Golden Punjabi samosas served with colourful chutneys",
-    videoUrl: heroVideoAsset.url,
+    videoUrl: heroVideoAsset,
   },
   {
     id: "garlic-naan-flatbread",
@@ -45,7 +45,7 @@ const RECIPE_VIDEOS: RecipeVideo[] = [
     servings: "2 servings",
     image: plateNaan,
     imageAlt: "Garlic naan prepared as a delicious paneer flatbread",
-    videoUrl: heroVideoAsset.url,
+    videoUrl: heroVideoAsset,
   },
   {
     id: "aloo-tikki-bowl",
@@ -57,7 +57,7 @@ const RECIPE_VIDEOS: RecipeVideo[] = [
     servings: "3 bowls",
     image: heroFeast,
     imageAlt: "A generous Indian feast with crispy snacks and chutneys",
-    videoUrl: heroVideoAsset.url,
+    videoUrl: heroVideoAsset,
   },
   {
     id: "bhindi-paratha-thali",
@@ -69,7 +69,7 @@ const RECIPE_VIDEOS: RecipeVideo[] = [
     servings: "2 plates",
     image: breadsVeggies,
     imageAlt: "Homestyle Indian breads served with fresh cut vegetables",
-    videoUrl: heroVideoAsset.url,
+    videoUrl: heroVideoAsset,
   },
   {
     id: "mini-samosa-platter",
@@ -81,7 +81,7 @@ const RECIPE_VIDEOS: RecipeVideo[] = [
     servings: "6 servings",
     image: plateSamosa,
     imageAlt: "Crisp golden samosas plated for tea-time snacks",
-    videoUrl: heroVideoAsset.url,
+    videoUrl: heroVideoAsset,
   },
 ];
 

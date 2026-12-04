@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Clock3, Play, X } from "lucide-react";
-import heroVideoAsset from "@/assets/indieats-hero-motion.mp4.asset.json";
+import heroVideoAsset from "@/assets/indieats-hero-motion.mp4";
 import samosaPlatter from "@/assets/samosa-platter.jpg";
 import plateNaan from "@/assets/plate-naan.jpg";
 import heroFeast from "@/assets/hero-feast.jpg";
@@ -31,7 +31,7 @@ const STRIP_VIDEOS: StripVideo[] = [
     duration: "12 mins",
     image: samosaPlatter,
     imageAlt: "Golden Punjabi samosas served with colourful chutneys",
-    videoUrl: heroVideoAsset.url,
+    videoUrl: heroVideoAsset,
   },
   {
     id: "garlic-naan-flatbread",
@@ -42,7 +42,7 @@ const STRIP_VIDEOS: StripVideo[] = [
     duration: "10 mins",
     image: plateNaan,
     imageAlt: "Garlic naan prepared as a delicious paneer flatbread",
-    videoUrl: heroVideoAsset.url,
+    videoUrl: heroVideoAsset,
   },
   {
     id: "aloo-tikki-bowl",
@@ -53,7 +53,7 @@ const STRIP_VIDEOS: StripVideo[] = [
     duration: "15 mins",
     image: heroFeast,
     imageAlt: "A generous Indian feast with crispy snacks and chutneys",
-    videoUrl: heroVideoAsset.url,
+    videoUrl: heroVideoAsset,
   },
   {
     id: "bhindi-paratha-thali",
@@ -64,7 +64,7 @@ const STRIP_VIDEOS: StripVideo[] = [
     duration: "15 mins",
     image: breadsVeggies,
     imageAlt: "Homestyle Indian breads served with fresh cut vegetables",
-    videoUrl: heroVideoAsset.url,
+    videoUrl: heroVideoAsset,
   },
   {
     id: "mini-samosa-platter",
@@ -75,7 +75,7 @@ const STRIP_VIDEOS: StripVideo[] = [
     duration: "8 mins",
     image: plateSamosa,
     imageAlt: "Crisp golden samosas plated for tea-time snacks",
-    videoUrl: heroVideoAsset.url,
+    videoUrl: heroVideoAsset,
   },
 ];
 

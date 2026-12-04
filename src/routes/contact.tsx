@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowUpRight, Clock, Mail, MapPin, Send, Snowflake } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import samosaAsset from "@/assets/samosa-3d.png.asset.json";
+import samosaAsset from "@/assets/samosa-3d.png";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -69,7 +69,7 @@ function ContactPage() {
                 </div>
               </div>
             </div>
-            <img src={samosaAsset.url} alt="" aria-hidden="true" className="pointer-events-none absolute -right-5 bottom-3 hidden size-24 object-contain opacity-40 motion-safe:animate-samosa-float lg:block" />
+            <img src={samosaAsset} alt="" aria-hidden="true" className="pointer-events-none absolute -right-5 bottom-3 hidden size-24 object-contain opacity-40 motion-safe:animate-samosa-float lg:block" />
           </div>
 
           <div className="p-6 sm:p-9 lg:p-12">
