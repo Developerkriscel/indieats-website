@@ -95,18 +95,18 @@ export function SiteFooter() {
             <ul className="mt-6 space-y-3 text-sm text-on-dark-muted">
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                <span>Unit 14, MIDC Industrial Estate, Bhiwandi, Maharashtra 421302, India</span>
+                <span>Plot no.475, next to SBI Bank, Bharthal, Sector 26, Dwarka, New Delhi, 110077</span>
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-4 w-4 shrink-0 text-primary" />
-                <a href="tel:+919876543210" className="transition-colors hover:text-on-dark">
-                  +91 98765 43210
+                <a href="tel: +919211441626" className="transition-colors hover:text-on-dark">
+                  +91 9211441626
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-4 w-4 shrink-0 text-primary" />
-                <a href="mailto:orders@indieats.in" className="transition-colors hover:text-on-dark">
-                  orders@indieats.in
+                <a href="mailto:customercare@indieats.co.in" className="transition-colors hover:text-on-dark">
+                 customercare@indieats.co.in
                 </a>
               </li>
               <li className="flex items-center gap-3">
