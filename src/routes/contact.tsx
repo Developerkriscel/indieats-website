@@ -53,8 +53,8 @@ function ContactPage() {
                 <span className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground"><Mail className="size-6" /></span>
                 <div className="min-w-0">
                   <h3 className="text-sm font-bold uppercase">Email &amp; Phone</h3>
-                  <p className="mt-2 break-all text-sm leading-6 text-on-dark-muted">orders@indieats.in</p>
-                  <p className="text-sm leading-6 text-on-dark-muted">+91 98765 43210</p>
+                  <p className="mt-2 break-all text-sm leading-6 text-on-dark-muted">customercare@indieats.co.in</p>
+                  <p className="text-sm leading-6 text-on-dark-muted">+91 9211441626</p>
                   <p className="mt-2 text-xs text-on-dark-muted">Sample contact details — confirmation pending.</p>
                 </div>
               </div>
