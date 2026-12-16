@@ -4,11 +4,11 @@ import { Reveal } from "@/components/Reveal";
 
 const UNIT = {
   name: "IndiEats Foods — Manufacturing & Dispatch Unit",
-  lines: ["Unit 14, MIDC Industrial Estate", "Bhiwandi, Maharashtra 421302", "India"],
-  phone: "+91 98765 43210",
+  lines: ["Plot no.475, next to SBI Bank", "Bharthal, Sector 26, Dwarka New Delhi, 110077", "India"],
+  phone: "+91 9211441626",
   hours: "Mon – Sat · 9:00 AM to 7:00 PM",
   hoursNote: "Sunday visits by appointment",
-  mapQuery: "MIDC Industrial Estate, Bhiwandi, Maharashtra 421302",
+  mapQuery: "Plot no.475, next to SBI Bank, Bharthal, Sector 26, Dwarka, New Delhi, 110077",
 };
 
 const ZONES = [
