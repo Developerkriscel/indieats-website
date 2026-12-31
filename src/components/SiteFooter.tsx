@@ -1,6 +1,5 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { useState, type FormEvent } from "react";
 import logoAsset from "@/assets/indieats-logo.jpeg";
 
 const PRODUCT_LINKS = [
@@ -25,24 +24,10 @@ const BOTTOM_LINKS = [
   { label: "About Us", to: "/about" },
   { label: "Our Products", to: "/products" },
   { label: "Why Us", to: "/why-us" },
-  { label: "Plant Map & Visits", to: "/contact" },
+  { label: "Plant Map & Visits", to: "/", hash: "location" },
 ] as const;
 
 export function SiteFooter() {
-  const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "error" | "subscribed">("idle");
-
-  function handleSubscribe(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const trimmed = email.trim();
-    if (!trimmed || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed)) {
-      setStatus("error");
-      return;
-    }
-    setStatus("subscribed");
-    setEmail("");
-  }
-
   return (
     <footer className="border-t border-on-dark/10 bg-brand-navy text-brand-navy-foreground">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -67,7 +52,7 @@ export function SiteFooter() {
               Request a Quote
             </Link>
             <a
-              href="https://wa.me/919876543210"
+              href="https://wa.me/919211441626"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-on-dark/25 bg-on-dark/5 px-6 py-3 text-xs font-bold uppercase tracking-[0.12em] text-on-dark transition-colors hover:border-primary/60 hover:bg-on-dark/10"
@@ -99,14 +84,14 @@ export function SiteFooter() {
               </li>
               <li className="flex items-center gap-3">
                 <Phone className="h-4 w-4 shrink-0 text-primary" />
-                <a href="tel: +919211441626" className="transition-colors hover:text-on-dark">
+                <a href="tel:+919211441626" className="transition-colors hover:text-on-dark">
                   +91 9211441626
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-4 w-4 shrink-0 text-primary" />
                 <a href="mailto:customercare@indieats.co.in" className="transition-colors hover:text-on-dark">
-                 customercare@indieats.co.in
+                  customercare@indieats.co.in
                 </a>
               </li>
               <li className="flex items-center gap-3">
@@ -153,38 +138,32 @@ export function SiteFooter() {
             <p className="mt-5 text-sm leading-relaxed text-on-dark-muted">
               Get occasional product launches, recipes, and trade updates.
             </p>
-            <form onSubmit={handleSubscribe} noValidate className="mt-4">
-              <div className="flex items-center rounded-xl border border-on-dark/20 bg-on-dark/5 p-1.5 focus-within:border-primary">
+            <form onSubmit={(e) => e.preventDefault()} noValidate className="mt-4">
+              <div className="flex items-center rounded-xl border border-on-dark/20 bg-on-dark/5 p-1.5 opacity-75">
                 <label htmlFor="footer-journal-email" className="sr-only">
                   Email address
                 </label>
                 <input
                   id="footer-journal-email"
                   type="email"
-                  value={email}
-                  onChange={(e) => {
-                    setEmail(e.target.value);
-                    if (status !== "idle") setStatus("idle");
-                  }}
+                  disabled
                   placeholder="Enter business email"
-                  className="min-w-0 flex-1 bg-transparent px-3 py-1.5 text-sm text-on-dark placeholder:text-on-dark-muted/70 focus:outline-none"
+                  className="min-w-0 flex-1 cursor-not-allowed bg-transparent px-3 py-1.5 text-sm text-on-dark placeholder:text-on-dark-muted/70 focus:outline-none"
                 />
                 <button
                   type="submit"
+                  disabled
+                  aria-disabled="true"
+                  aria-describedby="footer-journal-status"
                   aria-label="Subscribe to Kitchen Journal"
-                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground transition-opacity hover:opacity-90"
+                  className="inline-flex h-8 w-8 shrink-0 cursor-not-allowed items-center justify-center rounded-lg bg-primary/60 text-primary-foreground"
                 >
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
-              {status === "error" && (
-                <p className="mt-2 text-xs text-saffron">Please enter a valid email address.</p>
-              )}
-              {status === "subscribed" && (
-                <p className="mt-2 text-xs text-chutney">
-                  Subscribed — we&apos;ll send IndiEats updates here.
-                </p>
-              )}
+              <p id="footer-journal-status" role="status" className="mt-2 text-xs text-on-dark-muted">
+                Newsletter sign-ups are currently unavailable.
+              </p>
             </form>
           </div>
         </div>
@@ -196,7 +175,11 @@ export function SiteFooter() {
             {BOTTOM_LINKS.map((item, idx) => (
               <span key={item.label} className="inline-flex items-center gap-3">
                 {idx > 0 && <span aria-hidden="true" className="text-on-dark/30">&bull;</span>}
-                <Link to={item.to} className="transition-colors hover:text-on-dark">
+                <Link
+                  to={item.to}
+                  {...("hash" in item ? { hash: item.hash } : {})}
+                  className="transition-colors hover:text-on-dark"
+                >
                   {item.label}
                 </Link>
               </span>

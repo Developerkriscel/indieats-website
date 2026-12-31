@@ -12,14 +12,9 @@ const UNIT = {
 };
 
 const ZONES = [
-  "Bhiwandi",
-  "Kalyan",
-  "Thane",
-  "Mumbai City",
-  "Navi Mumbai",
-  "Vasai-Virar",
-  "Pune",
-  "Nashik",
+  "New Delhi",
+  "Dwarka",
+  "Delhi NCR",
   "Pan-India Dispatch",
 ];
 

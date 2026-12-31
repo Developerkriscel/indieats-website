@@ -21,8 +21,8 @@ describe("Our Products catalogue", () => {
 
   it("shows only the three ranges the listed lines belong to", () => {
     expect(OUR_PRODUCT_CATEGORIES).toEqual(["Samosa Range", "Tikki & Kebab Range", "Spring Rolls"]);
-    expect(OUR_PRODUCTS.some((item) => item.category === "Parantha Range")).toBe(false);
-    expect(OUR_PRODUCTS.some((item) => item.category === "Naan")).toBe(false);
-    expect(OUR_PRODUCTS.some((item) => item.category === "Cut Vegetables")).toBe(false);
+    expect(
+      OUR_PRODUCTS.every((item) => OUR_PRODUCT_CATEGORIES.includes(item.category)),
+    ).toBe(true);
   });
 });

@@ -14,9 +14,15 @@ export function SplashIntro({ visible, onComplete }: SplashIntroProps) {
       setExiting(false);
       return;
     }
-    const exitTimer = window.setTimeout(() => setExiting(true), 2300);
-    const doneTimer = window.setTimeout(() => onComplete(), 2750);
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onComplete();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const exitTimer = window.setTimeout(() => setExiting(true), reducedMotion ? 200 : 2300);
+    const doneTimer = window.setTimeout(() => onComplete(), reducedMotion ? 350 : 2750);
     return () => {
+      window.removeEventListener("keydown", onKeyDown);
       window.clearTimeout(exitTimer);
       window.clearTimeout(doneTimer);
     };

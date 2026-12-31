@@ -39,7 +39,7 @@ function ContactPage() {
                 <div className="min-w-0">
                   <h3 className="text-sm font-bold uppercase">Warehouse &amp; Office</h3>
                   <p className="mt-2 text-xs font-bold uppercase text-primary">Manufacturing &amp; Dispatch</p>
-                  <address className="mt-1 text-sm not-italic leading-6 text-on-dark-muted">Unit 14, MIDC Industrial Estate<br />Bhiwandi, Maharashtra 421302<br />India</address>
+                  <address className="mt-1 text-sm not-italic leading-6 text-on-dark-muted">Plot no.475, next to SBI Bank<br />Bharthal, Sector 26, Dwarka<br />New Delhi, 110077, India</address>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -53,9 +53,12 @@ function ContactPage() {
                 <span className="flex size-12 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground"><Mail className="size-6" /></span>
                 <div className="min-w-0">
                   <h3 className="text-sm font-bold uppercase">Email &amp; Phone</h3>
-                  <p className="mt-2 break-all text-sm leading-6 text-on-dark-muted">customercare@indieats.co.in</p>
-                  <p className="text-sm leading-6 text-on-dark-muted">+91 9211441626</p>
-                  <p className="mt-2 text-xs text-on-dark-muted">Sample contact details — confirmation pending.</p>
+                  <p className="mt-2 break-all text-sm leading-6 text-on-dark-muted">
+                    <a href="mailto:customercare@indieats.co.in" className="transition-colors hover:text-on-dark">customercare@indieats.co.in</a>
+                  </p>
+                  <p className="text-sm leading-6 text-on-dark-muted">
+                    <a href="tel:+919211441626" className="transition-colors hover:text-on-dark">+91 9211441626</a>
+                  </p>
                 </div>
               </div>
             </div>

@@ -1,10 +1,7 @@
 export type ProductCategory =
   | "Samosa Range"
   | "Tikki & Kebab Range"
-  | "Spring Rolls"
-  | "Parantha Range"
-  | "Naan"
-  | "Cut Vegetables";
+  | "Spring Rolls";
 
 export interface ProductItem {
   sno: number;
@@ -22,45 +19,18 @@ export const PRODUCT_CATEGORIES: ProductCategory[] = [
   "Samosa Range",
   "Tikki & Kebab Range",
   "Spring Rolls",
-  "Parantha Range",
-  "Naan",
-  "Cut Vegetables",
 ];
 
 export const PRODUCTS: ProductItem[] = [
   { sno: 1, name: "Punjabi Samosa (Yellow Filling) + 80g Chutney (40 + 40g)", category: "Samosa Range", netWeight: "70g", pcsPerPack: "8", packWeight: "640g", secondaryPacking: "Printed Mono Carton", packagingFor: "Retail", packsPerCarton: "12" },
   { sno: 2, name: "Punjabi Samosa (Yellow Filling) - Catering Pack", category: "Samosa Range", netWeight: "70g", pcsPerPack: "25", packWeight: "1.875 Kg", secondaryPacking: "Plain Mono Carton + Label", packagingFor: "Catering Pack", packsPerCarton: "8" },
-  { sno: 3, name: "Punjabi Samosa (Yellow Filling) + 160g Chutney (40x2 + 40g x 2)", category: "Samosa Range", netWeight: "70g", pcsPerPack: "25", packWeight: "1.91 Kg", secondaryPacking: "Printed Mono Carton", packagingFor: "Retail", packsPerCarton: "8" },
+  { sno: 3, name: "Punjabi Samosa (Yellow Filling) + 160g Chutney (40x2 + 40g x 2)", category: "Samosa Range", netWeight: "70g", pcsPerPack: "25", packWeight: "1.91 Kg", secondaryPacking: "Printed Mono Carton", packagingFor: "Retail", packsPerCarton: "6" },
   { sno: 5, name: "Chilli Noodles Samosa (Indo Chinese) + Sweet Chilli 30gms", category: "Samosa Range", netWeight: "25g", pcsPerPack: "16", packWeight: "430g", secondaryPacking: "Printed Mono Carton", packagingFor: "Retail", packsPerCarton: "12" },
   { sno: 6, name: "Chilli Paneer Samosa (Indo Chinese) + Sweet Chilli 30gms", category: "Samosa Range", netWeight: "25g", pcsPerPack: "20", packWeight: "530g", secondaryPacking: "Printed Mono Carton", packagingFor: "Retail", packsPerCarton: "12" },
   { sno: 7, name: "Hyderabadi Onion Patti Samosa + 80g Chutney", category: "Samosa Range", netWeight: "25g", pcsPerPack: "16", packWeight: "480g", secondaryPacking: "Printed Mono Carton", packagingFor: "Retail", packsPerCarton: "12" },
   { sno: 8, name: "Aloo Tikki with Chana Filling + 80g Chutney (40 + 40g)", category: "Tikki & Kebab Range", netWeight: "40g", pcsPerPack: "10", packWeight: "480g", secondaryPacking: "Printed Mono Carton", packagingFor: "Retail", packsPerCarton: "12" },
   { sno: 9, name: "Sabudana Tikki", category: "Tikki & Kebab Range", netWeight: "40g", pcsPerPack: "10", packWeight: "400g", secondaryPacking: "Printed Mono Carton", packagingFor: "Retail", packsPerCarton: "12" },
   { sno: 10, name: "Veg Spring Roll + Sweet Chilli 30gms", category: "Spring Rolls", netWeight: "30g", pcsPerPack: "16", packWeight: "350g", secondaryPacking: "Printed Mono Carton", packagingFor: "Retail", packsPerCarton: "12" },
-  { sno: 11, name: "Aloo Pyaz Paratha", category: "Parantha Range", netWeight: "100g", pcsPerPack: "4", packWeight: "400g", secondaryPacking: "Printed Pouch", packagingFor: "Retail", packsPerCarton: "20" },
-  { sno: 12, name: "Aloo Pyaz Paratha (Value Pack)", category: "Parantha Range", netWeight: "100g", pcsPerPack: "Value Pack", packWeight: "Value Pack", secondaryPacking: "Printed Pouch", packagingFor: "Value Pack", packsPerCarton: "—" },
-  { sno: 13, name: "Homestyle Paratha", category: "Parantha Range", netWeight: "80g", pcsPerPack: "6", packWeight: "480g", secondaryPacking: "Printed Pouch", packagingFor: "Retail", packsPerCarton: "20" },
-  { sno: 14, name: "Homestyle Paratha (Bulk)", category: "Parantha Range", netWeight: "80g", pcsPerPack: "16 (4pcs x 4)", packWeight: "1.28 Kg", secondaryPacking: "Printed Pouch", packagingFor: "Bulk", packsPerCarton: "8" },
-  { sno: 15, name: "Mix Veg Paratha", category: "Parantha Range", netWeight: "100g", pcsPerPack: "4", packWeight: "400g", secondaryPacking: "Printed Pouch", packagingFor: "Retail", packsPerCarton: "20" },
-  { sno: 16, name: "Paneer Paratha", category: "Parantha Range", netWeight: "100g", pcsPerPack: "4", packWeight: "400g", secondaryPacking: "Printed Pouch", packagingFor: "Retail", packsPerCarton: "20" },
-  { sno: 17, name: "Aloo Pyaz / Mix Veg / Paneer Paratha Combo", category: "Parantha Range", netWeight: "100g", pcsPerPack: "12 (4 Pcs x 3)", packWeight: "1.2 Kg", secondaryPacking: "Printed Pouch", packagingFor: "Family Packs", packsPerCarton: "8" },
-  { sno: 14, name: "Plain Naan", category: "Naan", netWeight: "80g", pcsPerPack: "4", packWeight: "320g", secondaryPacking: "Printed Pouch", packagingFor: "Retail", packsPerCarton: "20" },
-  { sno: 15, name: "Plain Naan (Family Pack)", category: "Naan", netWeight: "80g", pcsPerPack: "16 (4 Pcs x 4 Packs)", packWeight: "1.28 Kg", secondaryPacking: "Printed Pouch", packagingFor: "Family Packs", packsPerCarton: "8" },
-  { sno: 16, name: "Garlic Naan", category: "Naan", netWeight: "80g", pcsPerPack: "4", packWeight: "320g", secondaryPacking: "Printed Pouch", packagingFor: "Retail", packsPerCarton: "20" },
-  { sno: 18, name: "Chilli & Coriander Naan", category: "Naan", netWeight: "80g", pcsPerPack: "4", packWeight: "320g", secondaryPacking: "Printed Pouch", packagingFor: "Retail", packsPerCarton: "20" },
-  { sno: 20, name: "Plain / Garlic / Chilli & Coriander Naan Combo", category: "Naan", netWeight: "80g", pcsPerPack: "12 (4 Pcs x 3 Packs)", packWeight: "960g", secondaryPacking: "Printed Pouch", packagingFor: "Family Packs", packsPerCarton: "10" },
-  { sno: 21, name: "Bhindi / Okra (Cut Okra)", category: "Cut Vegetables", netWeight: "300gms", pcsPerPack: "NA", packWeight: "300gms", secondaryPacking: "Printed Pouch", packagingFor: "Retail", packsPerCarton: "24" },
-  { sno: 22, name: "Karela Round Rings", category: "Cut Vegetables", netWeight: "300gms", pcsPerPack: "NA", packWeight: "300gms", secondaryPacking: "Printed Pouch", packagingFor: "Retail", packsPerCarton: "24" },
-  { sno: 23, name: "Drumsticks (Cut)", category: "Cut Vegetables", netWeight: "300gms", pcsPerPack: "NA", packWeight: "300gms", secondaryPacking: "Printed Pouch", packagingFor: "Retail", packsPerCarton: "24" },
-  { sno: 24, name: "Lotus Stem", category: "Cut Vegetables", netWeight: "300gms", pcsPerPack: "NA", packWeight: "300gms", secondaryPacking: "Printed Pouch", packagingFor: "Retail", packsPerCarton: "24" },
-  { sno: 25, name: "Green Peas", category: "Cut Vegetables", netWeight: "300gms", pcsPerPack: "NA", packWeight: "300gms", secondaryPacking: "Printed Pouch", packagingFor: "Retail", packsPerCarton: "24" },
-  { sno: 26, name: "Tindora (Long Slice)", category: "Cut Vegetables", netWeight: "300gms", pcsPerPack: "NA", packWeight: "300gms", secondaryPacking: "Printed Pouch", packagingFor: "Retail", packsPerCarton: "24" },
-  { sno: 27, name: "Lilva", category: "Cut Vegetables", netWeight: "300gms", pcsPerPack: "NA", packWeight: "300gms", secondaryPacking: "Printed Pouch", packagingFor: "Retail", packsPerCarton: "24" },
-  { sno: 28, name: "Surati Papdi Lilva", category: "Cut Vegetables", netWeight: "300gms", pcsPerPack: "NA", packWeight: "300gms", secondaryPacking: "Printed Pouch", packagingFor: "Retail", packsPerCarton: "24" },
-  { sno: 29, name: "Val Papdi", category: "Cut Vegetables", netWeight: "300gms", pcsPerPack: "NA", packWeight: "300gms", secondaryPacking: "Printed Pouch", packagingFor: "Retail", packsPerCarton: "24" },
-  { sno: 30, name: "Green Jackfruit", category: "Cut Vegetables", netWeight: "300gms", pcsPerPack: "NA", packWeight: "300gms", secondaryPacking: "Printed Pouch", packagingFor: "Retail", packsPerCarton: "24" },
-  { sno: 31, name: "Palak Cubes", category: "Cut Vegetables", netWeight: "300gms", pcsPerPack: "NA", packWeight: "300gms", secondaryPacking: "Printed Pouch", packagingFor: "Retail", packsPerCarton: "24" },
-  { sno: 32, name: "Methi Cubes", category: "Cut Vegetables", netWeight: "300gms", pcsPerPack: "NA", packWeight: "300gms", secondaryPacking: "Printed Pouch", packagingFor: "Retail", packsPerCarton: "24" },
 ];
 
 // The exact lines IndiEats lists on the Our Products page, in the order supplied.

@@ -11,6 +11,10 @@ export function Reveal({ children, delayMs = 0, className = "" }: RevealProps) {
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShown(true);
+      return;
+    }
     const el = ref.current;
     if (!el) return;
     const observer = new IntersectionObserver(
@@ -20,7 +24,7 @@ export function Reveal({ children, delayMs = 0, className = "" }: RevealProps) {
           observer.disconnect();
         }
       },
-      { threshold: 0.12 },
+      { threshold: 0.05 },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -30,7 +34,7 @@ export function Reveal({ children, delayMs = 0, className = "" }: RevealProps) {
     <div
       ref={ref}
       style={{ transitionDelay: `${delayMs}ms` }}
-      className={`transition-all duration-700 ease-out ${
+      className={`transition-all duration-700 ease-out motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${
         shown ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
       } ${className}`}
     >

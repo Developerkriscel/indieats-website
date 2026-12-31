@@ -128,13 +128,21 @@ function RootComponent() {
   const [showIntro, setShowIntro] = useState(false);
 
   useEffect(() => {
-    if (!window.sessionStorage.getItem("indiato_intro_seen")) {
-      setShowIntro(true);
+    try {
+      if (!window.sessionStorage.getItem("indieats_intro_seen")) {
+        setShowIntro(true);
+      }
+    } catch {
+      // Storage may be unavailable in restricted contexts; skip intro gracefully.
     }
   }, []);
 
   const handleIntroComplete = useCallback(() => {
-    window.sessionStorage.setItem("indiato_intro_seen", "1");
+    try {
+      window.sessionStorage.setItem("indieats_intro_seen", "1");
+    } catch {
+      // Ignore storage write errors in restricted contexts.
+    }
     setShowIntro(false);
   }, []);
 

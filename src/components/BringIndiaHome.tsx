@@ -12,7 +12,7 @@ import naan from "@/assets/plate-naan.jpg";
 const HIGHLIGHTS = [
   "Authentic Indian Flavours",
   "IQF Flash-Frozen Freshness",
-  "32+ Retail & Catering SKUs",
+  "9 Retail & Catering SKUs",
   "Hand-Folded Samosas & Breads",
   "Hygienic Mono Carton Packing",
   "Reliable Wholesale & Bulk Supply",
@@ -136,7 +136,7 @@ export function BringIndiaHome() {
                   <img src={logoAsset} alt="" className="mx-auto h-9 w-auto object-contain sm:h-11" />
                   <p className="mt-0.5 text-[8px] font-black uppercase tracking-[0.32em] text-brand-navy sm:text-[10px]">Frozen Foods</p>
                   <div className="mx-auto mt-2 h-1 w-full rounded-full bg-primary" />
-                  <p className="mt-2 text-[7px] font-semibold text-brand-navy sm:text-[9px]">Samosa · Paratha · Naan · Vegetables</p>
+                  <p className="mt-2 text-[7px] font-semibold text-brand-navy sm:text-[9px]">Samosa · Tikki · Spring Rolls</p>
                 </div>
               </div>
             </div>

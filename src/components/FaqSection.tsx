@@ -91,7 +91,7 @@ export function FaqSection() {
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal className="text-center">
           <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-saffron">Good to Know</p>
-          <h2 className="mt-3 font-display text-3xl font-black uppercase tracking-tight text-background sm:text-4xl lg:text-5xl">
+          <h2 className="mt-3 font-display text-3xl font-black uppercase tracking-tight text-on-dark sm:text-4xl lg:text-5xl">
             Frequently Asked Questions
           </h2>
           <div aria-hidden="true" className="mx-auto mt-4 flex items-center justify-center gap-3">
@@ -101,7 +101,7 @@ export function FaqSection() {
             <span className="h-px w-10 bg-primary/50" />
             <span className="h-2 w-2 rounded-full bg-primary" />
           </div>
-          <p className="mx-auto mt-4 max-w-xl text-sm text-background/70 sm:text-base">
+          <p className="mx-auto mt-4 max-w-xl text-sm text-on-dark-muted sm:text-base">
             Everything about ordering, storage, packing and supply — answered. Still unsure? Our team replies the same day.
           </p>
         </Reveal>
@@ -114,7 +114,7 @@ export function FaqSection() {
                 <Reveal key={item.q} delayMs={idx * 60}>
                   <div
                     className={`overflow-hidden rounded-2xl border transition-colors duration-300 ${
-                      isOpen ? "border-primary/60 bg-white/10" : "border-white/15 bg-white/5 hover:border-white/35"
+                      isOpen ? "border-primary/60 bg-on-dark/10" : "border-on-dark/15 bg-on-dark/5 hover:border-on-dark/35"
                     }`}
                   >
                     <button
@@ -123,12 +123,12 @@ export function FaqSection() {
                       onClick={() => setOpen(isOpen ? null : idx)}
                       className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left sm:px-6"
                     >
-                      <span className="font-display text-base font-bold text-background sm:text-lg">
+                      <span className="font-display text-base font-bold text-on-dark sm:text-lg">
                         {item.q}
                       </span>
                       <span
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
-                          isOpen ? "rotate-180 bg-primary text-primary-foreground" : "bg-white/10 text-background"
+                          isOpen ? "rotate-180 bg-primary text-primary-foreground" : "bg-on-dark/10 text-on-dark"
                         }`}
                       >
                         <ChevronDown className="h-4 w-4" />
@@ -140,7 +140,7 @@ export function FaqSection() {
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <p className="px-5 pb-5 text-sm leading-relaxed text-background/75 sm:px-6 sm:text-[15px]">
+                        <p className="px-5 pb-5 text-sm leading-relaxed text-on-dark-muted sm:px-6 sm:text-[15px]">
                           {item.a}
                         </p>
                       </div>
@@ -152,12 +152,12 @@ export function FaqSection() {
           </div>
 
           <Reveal delayMs={150} className="lg:sticky lg:top-24">
-            <div className="rounded-3xl border border-white/15 bg-gradient-to-br from-white/12 to-white/5 p-6 sm:p-8">
+            <div className="rounded-3xl border border-on-dark/15 bg-gradient-to-br from-on-dark/12 to-on-dark/5 p-6 sm:p-8">
               <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
                 <MessageCircleQuestion className="h-6 w-6" />
               </span>
-              <h3 className="mt-5 font-display text-2xl font-bold text-background">Still have questions?</h3>
-              <p className="mt-3 text-sm leading-relaxed text-background/70">
+              <h3 className="mt-5 font-display text-2xl font-bold text-on-dark">Still have questions?</h3>
+              <p className="mt-3 text-sm leading-relaxed text-on-dark-muted">
                 Tell us the SKU, quantity and delivery area — we'll send the rate card, packing specs and a sample pack.
               </p>
               <Link
@@ -166,7 +166,7 @@ export function FaqSection() {
               >
                 Talk to Our Team
               </Link>
-              <p className="mt-4 text-center text-[11px] uppercase tracking-[0.18em] text-background/50">
+              <p className="mt-4 text-center text-[11px] uppercase tracking-[0.18em] text-on-dark-muted/75">
                 Retail · Wholesale · Catering
               </p>
             </div>

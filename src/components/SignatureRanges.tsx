@@ -1,9 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import plateSamosa from "@/assets/plate-samosa.jpg";
-import plateNaan from "@/assets/plate-naan.jpg";
 import samosaPlatter from "@/assets/samosa-platter.jpg";
-import breadsVeggies from "@/assets/breads-veggies.jpg";
 import heroFeast from "@/assets/hero-feast.jpg";
 import { Reveal } from "@/components/Reveal";
 import { PRODUCTS, type ProductCategory } from "@/data/indiato";
@@ -42,30 +40,6 @@ const RANGE_CARDS: RangeCardConfig[] = [
     surfaceClass: "bg-chutney text-chutney-foreground",
     panelClass: "bg-chutney/92",
   },
-  {
-    category: "Parantha Range",
-    posterWord: "PARATHA",
-    tagline: "Flaky Aloo Pyaz, Mix Veg, Paneer & Homestyle layered parathas.",
-    image: breadsVeggies,
-    surfaceClass: "bg-saffron text-saffron-foreground",
-    panelClass: "bg-saffron/92",
-  },
-  {
-    category: "Naan",
-    posterWord: "NAAN",
-    tagline: "Blistered Plain, Garlic & Chilli Coriander Naan in retail & family packs.",
-    image: plateNaan,
-    surfaceClass: "bg-brand-navy text-brand-navy-foreground",
-    panelClass: "bg-brand-navy/92",
-  },
-  {
-    category: "Cut Vegetables",
-    posterWord: "VEGGIES",
-    tagline: "12 farm-fresh IQF cut Indian vegetables—okra, peas, karela, palak & more.",
-    image: breadsVeggies,
-    surfaceClass: "bg-chutney text-chutney-foreground",
-    panelClass: "bg-chutney/92",
-  },
 ];
 
 export function SignatureRanges() {
@@ -74,14 +48,14 @@ export function SignatureRanges() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-            Six Signature Ranges
+            Three Signature Ranges
           </h2>
           <p className="mt-2 max-w-xl text-muted-foreground">
             Every IndiEats pack is portioned for consistent crunch, homestyle flavour, and effortless kitchen prep.
           </p>
         </div>
         <Link to="/products" className="text-sm font-semibold text-primary hover:underline">
-          See all {PRODUCTS.length} products →
+          View product catalogue →
         </Link>
       </div>
 
@@ -106,9 +80,9 @@ export function SignatureRanges() {
                   className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-black/15 to-black/35 transition-opacity duration-500 group-hover:opacity-0"
                 />
 
-                {/* Hover state: brand panel with the written text slides up over the photo */}
+                {/* Hover state on hover-capable desktops; always visible on touch/mobile */}
                 <div
-                  className={`pointer-events-none absolute inset-0 flex translate-y-6 flex-col justify-between p-6 opacity-0 transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100 ${card.panelClass}`}
+                  className={`pointer-events-none absolute inset-0 flex translate-y-0 flex-col justify-between p-6 opacity-100 transition-all duration-500 ease-out md:translate-y-6 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-visible:translate-y-0 md:group-focus-visible:opacity-100 ${card.panelClass}`}
                 >
                   <svg
                     aria-hidden="true"

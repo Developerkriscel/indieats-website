@@ -2,9 +2,15 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import plateSamosa from "@/assets/plate-samosa.jpg";
+import punjabiSamosa80g from "@/assets/punjabi-samosa-80g.jpg";
+import punjabiSamosa160g from "@/assets/punjabi-samosa-160g.jpg";
+import punjabiSamosaCatering from "@/assets/punjabi-samosa-catering.png";
+import chilliPaneerSamosa from "@/assets/chilli-paneer-samosa.jpg";
+import vegSpringRollPack from "@/assets/veg-spring-roll-pack.png";
 import samosaPlatter from "@/assets/samosa-platter.jpg";
 import springRollsAsset from "@/assets/spring-rolls.jpg";
 import alooTikkiAsset from "@/assets/aloo-tikki.jpg";
+import alooTikki80g from "@/assets/aloo-tikki-80g.jpg";
 import sabudanaTikkiAsset from "@/assets/sabudana-tikki.jpg";
 import {
   OUR_PRODUCT_CATEGORIES,
@@ -28,25 +34,24 @@ export const Route = createFileRoute("/products")({
 });
 
 const PRODUCT_IMAGES: Record<number, string> = {
-  1: plateSamosa,
-  2: samosaPlatter,
-  3: plateSamosa,
+  1: punjabiSamosa80g,
+  2: punjabiSamosaCatering,
+  3: punjabiSamosa160g,
   5: samosaPlatter,
-  6: plateSamosa,
+  6: chilliPaneerSamosa,
   7: samosaPlatter,
-  8: alooTikkiAsset,
+  8: alooTikki80g,
   9: sabudanaTikkiAsset,
-  10: springRollsAsset,
+  10: vegSpringRollPack,
 };
 
 const CATEGORY_IMAGES: Record<ProductCategory, string> = {
   "Samosa Range": plateSamosa,
   "Tikki & Kebab Range": alooTikkiAsset,
   "Spring Rolls": springRollsAsset,
-  "Parantha Range": samosaPlatter,
-  Naan: samosaPlatter,
-  "Cut Vegetables": samosaPlatter,
 };
+
+const PACKSHOT_SNOS = new Set<number>([2, 3, 10]);
 
 function productImage(item: ProductItem) {
   return PRODUCT_IMAGES[item.sno] ?? CATEGORY_IMAGES[item.category];
@@ -104,22 +109,24 @@ function ProductsPage() {
               src={productImage(item)}
               alt={item.name}
               loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-110 group-focus-visible:scale-110"
+              className={`absolute inset-0 h-full w-full transition-transform duration-[1200ms] ease-out group-hover:scale-110 group-focus-visible:scale-110 ${
+                PACKSHOT_SNOS.has(item.sno) ? "bg-white object-contain p-3" : "object-cover"
+              }`}
             />
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10 transition-opacity duration-500 group-hover:opacity-0 group-focus-visible:opacity-0"
             />
 
-            {/* Always-visible cue, no product text */}
-            <div className="relative z-20 flex items-start justify-end p-4 transition-opacity duration-300 group-hover:opacity-0 group-focus-visible:opacity-0">
+            {/* Always-visible cue on desktop hover cards */}
+            <div className="relative z-20 hidden items-start justify-end p-4 transition-opacity duration-300 md:flex md:group-hover:opacity-0 md:group-focus-visible:opacity-0">
               <span className="grid h-8 w-8 place-items-center rounded-full bg-black/35 text-white backdrop-blur-sm transition-transform duration-300 group-hover:rotate-45 group-focus-visible:rotate-45">
                 <ArrowUpRight className="h-4 w-4" />
               </span>
             </div>
 
-            {/* Hover / focus state: the written details rise over the photo */}
-            <div className="pointer-events-none absolute inset-0 z-10 flex translate-y-6 flex-col justify-between bg-card/95 p-5 opacity-0 backdrop-blur-[2px] transition-all duration-500 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+            {/* Always visible on touch/mobile; hover / focus slide-up on desktop */}
+            <div className="relative z-10 flex flex-1 translate-y-0 flex-col justify-between bg-card/95 p-5 opacity-100 backdrop-blur-[2px] transition-all duration-500 ease-out md:pointer-events-none md:absolute md:inset-0 md:translate-y-6 md:opacity-0 md:group-hover:pointer-events-auto md:group-hover:translate-y-0 md:group-hover:opacity-100 md:group-focus-visible:pointer-events-auto md:group-focus-visible:translate-y-0 md:group-focus-visible:opacity-100">
               <div>
                 <div className="flex items-center justify-between gap-2 text-xs font-semibold text-primary">
                   <span>{item.category}</span>

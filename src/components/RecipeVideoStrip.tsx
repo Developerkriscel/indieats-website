@@ -1,106 +1,23 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Clock3, Play, X } from "lucide-react";
-import heroVideoAsset from "@/assets/indieats-hero-motion.mp4";
-import samosaPlatter from "@/assets/samosa-platter.jpg";
-import plateNaan from "@/assets/plate-naan.jpg";
-import heroFeast from "@/assets/hero-feast.jpg";
-import breadsVeggies from "@/assets/breads-veggies.jpg";
-import plateSamosa from "@/assets/plate-samosa.jpg";
 import { Reveal } from "@/components/Reveal";
-
-interface StripVideo {
-  id: string;
-  title: string;
-  channel: string;
-  category: string;
-  videoLength: string;
-  duration: string;
-  image: string;
-  imageAlt: string;
-  videoUrl: string;
-}
-
-const STRIP_VIDEOS: StripVideo[] = [
-  {
-    id: "samosa-chaat",
-    title: "Street-Style Punjabi Samosa Chaat",
-    channel: "IndiEats Kitchen",
-    category: "Street Food",
-    videoLength: "2:15",
-    duration: "12 mins",
-    image: samosaPlatter,
-    imageAlt: "Golden Punjabi samosas served with colourful chutneys",
-    videoUrl: heroVideoAsset,
-  },
-  {
-    id: "garlic-naan-flatbread",
-    title: "Charred Garlic Naan Paneer Flatbread",
-    channel: "IndiEats Kitchen",
-    category: "Quick Bites",
-    videoLength: "1:48",
-    duration: "10 mins",
-    image: plateNaan,
-    imageAlt: "Garlic naan prepared as a delicious paneer flatbread",
-    videoUrl: heroVideoAsset,
-  },
-  {
-    id: "aloo-tikki-bowl",
-    title: "Crispy Aloo Tikki Chole Bowl",
-    channel: "IndiEats Kitchen",
-    category: "Comfort Bowl",
-    videoLength: "2:34",
-    duration: "15 mins",
-    image: heroFeast,
-    imageAlt: "A generous Indian feast with crispy snacks and chutneys",
-    videoUrl: heroVideoAsset,
-  },
-  {
-    id: "bhindi-paratha-thali",
-    title: "Kurkuri Bhindi & Homestyle Paratha",
-    channel: "IndiEats Kitchen",
-    category: "Everyday Thali",
-    videoLength: "2:05",
-    duration: "15 mins",
-    image: breadsVeggies,
-    imageAlt: "Homestyle Indian breads served with fresh cut vegetables",
-    videoUrl: heroVideoAsset,
-  },
-  {
-    id: "mini-samosa-platter",
-    title: "Crispy Tea-Time Mini Samosa Platter",
-    channel: "IndiEats Kitchen",
-    category: "Party Snacks",
-    videoLength: "1:52",
-    duration: "8 mins",
-    image: plateSamosa,
-    imageAlt: "Crisp golden samosas plated for tea-time snacks",
-    videoUrl: heroVideoAsset,
-  },
-];
-
-// Start each card at its own point in the clip so the strip shows varied footage.
-function seekTo(offset: number) {
-  return (el: HTMLVideoElement | null) => {
-    if (!el) return;
-    const apply = () => {
-      if (el.duration && el.duration > offset) {
-        el.currentTime = offset;
-      }
-    };
-    if (el.readyState >= 1) {
-      apply();
-    } else {
-      el.addEventListener("loadedmetadata", apply, { once: true });
-    }
-  };
-}
+import { RECIPE_VIDEOS, type RecipeVideo } from "@/data/recipe-videos";
 
 export function RecipeVideoStrip() {
-  const [activeVideo, setActiveVideo] = useState<StripVideo | null>(null);
+  const [activeVideo, setActiveVideo] = useState<RecipeVideo | null>(null);
+
+  useEffect(() => {
+    if (!activeVideo) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setActiveVideo(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeVideo]);
 
   // The row is rendered twice so the -50% marquee loop is seamless.
-  const loopedVideos = [...STRIP_VIDEOS, ...STRIP_VIDEOS];
+  const loopedVideos = [...RECIPE_VIDEOS, ...RECIPE_VIDEOS];
 
   return (
     <section
@@ -146,7 +63,7 @@ export function RecipeVideoStrip() {
 
         <div className="recipe-marquee animate-recipe-marquee flex w-max gap-4 py-2 pr-4 sm:gap-6">
           {loopedVideos.map((video, index) => {
-            const isClone = index >= STRIP_VIDEOS.length;
+            const isClone = index >= RECIPE_VIDEOS.length;
             return (
               <button
                 key={`${video.id}-${index}`}
@@ -158,16 +75,10 @@ export function RecipeVideoStrip() {
                 className="group relative w-[260px] shrink-0 overflow-hidden rounded-2xl border border-on-dark/12 bg-ink-overlay text-left shadow-xl transition-transform duration-300 hover:-translate-y-1 focus-visible:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron sm:w-[320px] lg:w-[360px]"
               >
                 <div className="relative aspect-video w-full overflow-hidden">
-                  <video
-                    src={video.videoUrl}
-                    poster={video.image}
-                    muted
-                    loop
-                    autoPlay
-                    playsInline
-                    preload="metadata"
-                    disablePictureInPicture
-                    ref={seekTo((index % STRIP_VIDEOS.length) * 1.1)}
+                  <img
+                    src={video.image}
+                    alt={video.imageAlt}
+                    loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
                   />
                   <span className="absolute inset-0 bg-gradient-to-t from-ink-overlay via-ink-overlay/55 to-transparent" />

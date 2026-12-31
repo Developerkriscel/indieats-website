@@ -1,5 +1,5 @@
 import { Play, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import heroVideoAsset from "@/assets/indieats-hero-motion.mp4";
 import samosaPlatter from "@/assets/samosa-platter.jpg";
 import plateNaan from "@/assets/plate-naan.jpg";
@@ -52,6 +52,15 @@ const SOCIAL_VIDEOS: SocialVideoCard[] = [
 
 export function SocialVideoCards() {
   const [activeVideo, setActiveVideo] = useState<SocialVideoCard | null>(null);
+
+  useEffect(() => {
+    if (!activeVideo) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setActiveVideo(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeVideo]);
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-24">
